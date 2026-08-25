@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game of Thrones | Премиальный Фан-Сайт</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. RESET & VARIABLES
+           ========================================================================== */
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #121318;
+            --bg-card: #181a20;
+            --accent-gold: #c9a050;
+            --accent-gold-hover: #e5be6b;
+            --accent-burgundy: #7a1c1c;
+            --accent-burgundy-hover: #9c2727;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: rgba(201, 160, 80, 0.2);
+            --border-hover: rgba(201, 160, 80, 0.6);
+            --shadow-glow: 0 0 25px rgba(201, 160, 80, 0.15);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input {
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-burgundy);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* ==========================================================================
+           2. REUSABLE COMPONENTS & UTILITIES
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-burgundy), #4a0e0e);
+            color: #fff;
+            border: 1px solid rgba(201, 160, 80, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-burgundy-hover), var(--accent-burgundy));
+            box-shadow: 0 0 15px rgba(122, 28, 28, 0.6);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           3. HEADER & NAVIGATION
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 160, 80, 0.15);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background: rgba(10, 10, 12, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent-burgundy);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-btn {
+            background: transparent;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .sound-btn {
+            background: transparent;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sound-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .sound-btn.muted {
+            opacity: 0.5;
+            color: var(--text-muted);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .search-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .search-box {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 15px 0;
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        .search-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: transparent;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(10,10,12,0.4), var(--bg-primary)),
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(10,10,12,0.2) 0%, rgba(10,10,12,0.9) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8), 0 0 10px rgba(201, 160, 80, 0.3);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           5. ABOUT SECTION
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+           6. CHARACTERS SECTION
+           ========================================================================== */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border-color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .character-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .character-img-wrapper {
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .character-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .character-card:hover .character-img {
+            transform: scale(1.08);
+        }
+
+        .character-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .character-house {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        .character-name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .character-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            width: 100%;
+            max-width: 700px;
+            border-radius: 4px;
+            position: relative;
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-img {
+            width: 200px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-details {
+            flex: 1;
+        }
+
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        .modal-subtitle {
+            color: var(--accent-burgundy-hover);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .modal-body {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           7. HOUSES SECTION
+           ========================================================================== */
+        .houses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .house-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .house-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .house-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .house-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .house-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-primary);
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .house-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .house-motto {
+            font-style: italic;
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .house-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           8. MAP SECTION (ИЕРАРХИЯ КАРТЫ ВЕСТЕРОСА)
+           ========================================================================== */
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 2px solid var(--accent-gold);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--shadow-glow);
+            background: #0d1117;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        .map-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .map-wrapper:hover .map-img {
+            transform: scale(1.05);
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-burgundy);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .map-pin:hover {
+            transform: translate(-50%, -50%) scale(1.3);
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            box-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        .map-tooltip {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(18, 19, 24, 0.95);
+            border: 1px solid var(--accent-gold);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+
+        .map-pin:hover .map-tooltip {
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           9. SEASONS SECTION
+           ========================================================================== */
+        .seasons-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .season-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            transition: var(--transition);
+        }
+
+        .season-tab.active, .season-tab:hover {
+            background: var(--accent-burgundy);
+            border-color: var(--accent-gold);
+            color: #fff;
+        }
+
+        .season-display {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .season-poster {
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .season-info h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .season-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--accent-burgundy-hover);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .season-desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           10. WORLD OF WESTEROS
+           ========================================================================== */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .location-card {
+            position: relative;
+            height: 300px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .location-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .location-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.2) 100%);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: var(--transition);
+        }
+
+        .location-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .location-desc {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            opacity: 0.8;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .location-card:hover .location-img {
+            transform: scale(1.1);
+        }
+
+        .location-card:hover .location-desc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           11. GALLERY & LIGHTBOX
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 220px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 85vh;
+            border: 2px solid var(--accent-gold);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ==========================================================================
+           12. QUOTES SECTION
+           ========================================================================== */
+        .quotes-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            padding: 40px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .quote-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .quote-author {
+            color: var(--accent-gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        /* ==========================================================================
+           13. TRAILER SECTION
+           ========================================================================== */
+        .trailer-container {
+            max-width: 900px;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            box-shadow: var(--shadow-glow);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .trailer-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80') center/cover;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent-burgundy);
+            border: 2px solid var(--accent-gold);
+            color: #fff;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent-burgundy-hover);
+            box-shadow: 0 0 25px rgba(201, 160, 80, 0.5);
+        }
+
+        /* ==========================================================================
+           14. FOOTER & BACK TO TOP
+           ========================================================================== */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 0.9rem;
+            max-width: 400px;
+        }
+
+        .footer-title {
+            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 999;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+        }
+
+        /* ==========================================================================
+           15. MEDIA QUERIES (RESPONSIVE)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .season-display { grid-template-columns: 1fr; }
+            .modal-content { flex-direction: column; }
+            .modal-img { width: 100%; height: 200px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .map-container { height: 400px; }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--bg-primary);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+            }
+            .nav-menu.active { left: 0; }
+            .hero-title { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚔</span> GOT
+            </a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero" class="nav-link">Главная</a></li>
+                    <li><a href="#about" class="nav-link">О сериале</a></li>
+                    <li><a href="#characters" class="nav-link">Персонажи</a></li>
+                    <li><a href="#houses" class="nav-link">Дома</a></li>
+                    <li><a href="#map" class="nav-link">Карта</a></li>
+                    <li><a href="#seasons" class="nav-link">Сезоны</a></li>
+                    <li><a href="#world" class="nav-link">Мир</a></li>
+                    <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="sound-btn" id="sound-toggle" aria-label="Управление звуком" title="Включить/выключить музыку">🔊</button>
+                <button class="search-btn" id="search-open" aria-label="Поиск">🔍</button>
+                <button class="hamburger" id="hamburger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="search-overlay">
+        <button class="search-close" id="search-close">&times;</button>
+        <div class="search-box">
+            <input type="text" class="search-input" id="search-input" placeholder="Поиск персонажей..." autocomplete="off">
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h1 class="hero-title">GAME OF THRONES</h1>
+            <p class="hero-description">В игре престолов ты либо побеждаешь, либо погибаешь. Третьего не дано. Добро пожаловать в жестокий и величавый мир Вестероса.</p>
+            <div class="hero-buttons">
+                <a href="#trailer" class="btn btn-primary">Смотреть трейлер</a>
+                <a href="#about" class="btn btn-outline">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section container" id="about">
+        <h2 class="section-title reveal">О Сериале</h2>
+        <p class="section-subtitle reveal">Эпическая фэнтези-драма, изменившая историю телевидения</p>
+        
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>«Игра престолов» — американский телесериал в жанре фэнтези, созданный по мотивам цикла романов «Песнь Льда и Огня» Джорджа Р. Р. Мартина.</p>
+                <p>Действие разворачивается в вымышленном мире, напоминающем средневековую Европу. В центре сюжета — борьба нескольких влиятельных домов за Железный Трон и власть над Семью Королевствами.</p>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">2011</div>
+                        <div class="stat-label">Год выхода</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Сезонов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">73</div>
+                        <div class="stat-label">Эпизода</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">59</div>
+                        <div class="stat-label">Премий Эмми</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image reveal">
+                <img src="https://upload.wikimedia.org/wikipedia/ru/4/49/Game_of_Thrones.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=original" alt="Железный трон">
+            </div>
+        </div>
+    </section>
+
+    <!-- CHARACTERS SECTION (18 ПЕРСОНАЖЕЙ) -->
+    <section class="section container" id="characters">
+        <h2 class="section-title reveal">Персонажи</h2>
+        <p class="section-subtitle reveal">Герои и злодеи, сражающиеся за выживание и власть</p>
+
+        <div class="filter-container reveal">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="Stark">Старки</button>
+            <button class="filter-btn" data-filter="Lannister">Ланнистеры</button>
+            <button class="filter-btn" data-filter="Targaryen">Таргариены</button>
+            <button class="filter-btn" data-filter="Other">Другие Дома</button>
+        </div>
+
+        <div class="characters-grid" id="characters-grid">
+            <!-- Загрузка 18 персонажей через JS -->
+        </div>
+    </section>
+
+    <!-- CHARACTER MODAL -->
+    <div class="modal" id="char-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <img src="" alt="" class="modal-img" id="modal-img">
+            <div class="modal-details">
+                <h3 class="modal-title" id="modal-title"></h3>
+                <div class="modal-subtitle" id="modal-house"></div>
+                <p class="modal-body" id="modal-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOUSES SECTION -->
+    <section class="section container" id="houses">
+        <h2 class="section-title reveal">Великие Дома</h2>
+        <p class="section-subtitle reveal">Благородные семьи Семьи Королевств</p>
+
+        <div class="houses-grid" id="houses-grid">
+            <!-- Динамическая загрузка через JS -->
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="section container" id="map">
+        <h2 class="section-title reveal">Карта Вестероса</h2>
+        <p class="section-subtitle reveal">Исследуйте замки и ключевые земли Семьи Королевств</p>
+
+        <div class="map-wrapper reveal">
+            <div class="map-container">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80" alt="Карта Вестероса" class="map-img">
+                
+                <!-- Метки на карте -->
+                <div class="map-pin" style="top: 15%; left: 50%;">
+                    <span>1</span>
+                    <div class="map-tooltip"><b>Стена</b><br>Защита от одичалых и Иных</div>
+                </div>
+                <div class="map-pin" style="top: 35%; left: 45%;">
+                    <span>2</span>
+                    <div class="map-tooltip"><b>Винтерфелл</b><br>Родовой замок Старков</div>
+                </div>
+                <div class="map-pin" style="top: 55%; left: 35%;">
+                    <span>3</span>
+                    <div class="map-tooltip"><b>Утес Кастерли</b><br>Оплот Дома Ланнистеров</div>
+                </div>
+                <div class="map-pin" style="top: 60%; left: 62%;">
+                    <span>4</span>
+                    <div class="map-tooltip"><b>Королевская Гавань</b><br>Столица и Железный Трон</div>
+                </div>
+                <div class="map-pin" style="top: 80%; left: 55%;">
+                    <span>5</span>
+                    <div class="map-tooltip"><b>Солнечное Копьё</b><br>Владения Мартеллов в Дорне</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEASONS SECTION -->
+    <section class="section container" id="seasons">
+        <h2 class="section-title reveal">Сезоны</h2>
+        <p class="section-subtitle reveal">История великого противостояния от начала до конца</p>
+
+        <div class="seasons-tabs reveal" id="seasons-tabs">
+            <!-- Кнопки переключения через JS -->
+        </div>
+
+        <div class="season-display reveal" id="season-display">
+            <!-- Контент сезона через JS -->
+        </div>
+    </section>
+
+    <!-- WORLD SECTION -->
+    <section class="section container" id="world">
+        <h2 class="section-title reveal">Мир Вестероса</h2>
+        <p class="section-subtitle reveal">Ключевые локации и замки известного мира</p>
+
+        <div class="locations-grid" id="locations-grid">
+            <!-- Динамическая загрузка через JS -->
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="section container" id="gallery">
+        <h2 class="section-title reveal">Галерея</h2>
+        <p class="section-subtitle reveal">Кадры и атмосфера сериала</p>
+
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Загрузка через JS -->
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <img src="" alt="Enlarged gallery image" class="lightbox-img" id="lightbox-img">
+    </div>
+
+    <!-- QUOTES SECTION -->
+    <section class="section container">
+        <div class="quotes-slider reveal">
+            <div class="quote-text" id="quote-text">«Зима близко.»</div>
+            <div class="quote-author" id="quote-author">— Девиз Дома Старков</div>
+        </div>
+    </section>
+
+    <!-- TRAILER SECTION -->
+    <section class="section container" id="trailer">
+        <h2 class="section-title reveal">Трейлер</h2>
+        <p class="section-subtitle reveal">Погрузитесь в атмосферу заново</p>
+
+        <div class="trailer-container reveal">
+            <div class="trailer-placeholder" id="trailer-box">
+                <button class="play-btn" id="play-trailer" aria-label="Воспроизвести">▶</button>
+                <p style="color: #fff; font-family: var(--font-heading);">Смотреть промо-ролик</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">⚔</span> GAME OF THRONES
+                    </a>
+                    <p>Неофициальный фан-сайт, созданный для всех поклонников вселенной «Песни Льда и Огня». Все права на персонажей и сюжет принадлежат HBO и Джорджу Р. Р. Мартину.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Навигация</h4>
+                    <div class="footer-links">
+                        <a href="#hero">Главная</a>
+                        <a href="#characters">Персонажи</a>
+                        <a href="#houses">Дома</a>
+                        <a href="#map">Карта</a>
+                        <a href="#seasons">Сезоны</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Сообщество</h4>
+                    <div class="footer-links">
+                        <a href="#">VKontakte</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Reddit</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Game of Thrones Fan Portal. Сделано с любовью к фэнтези.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="back-to-top" aria-label="Наверх">▲</button>
+
+    <!-- BACKGROUND MUSIC AUDIO -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/2/22/Game_of_Thrones_Theme_Short.ogg" type="audio/ogg">
+        <source src="https://www.soundhelm.com/wp-content/uploads/2023/audio/game-of-thrones-theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- JAVASCRIPT CODE -->
+    <script>
+        /* ==========================================
+           DATA STRUCTURES (18 ПЕРСОНАЖЕЙ)
+           ========================================== */
+        const charactersData = [
+        {
+                id: '1',
+                name: 'Джон Сноу',
+                house: 'Stark',
+                houseText: 'Дом Старков / Таргариены',
+                image: 'https://s1.r29static.com/bin/entry/7ae/x/1841434/image.png',
+                desc: 'Лорд-командующий Ночного Дозора и Король Севера.'
+            },
+            {
+                id: '2',
+                name: 'Дейенерис Таргариен',
+                house: 'Targaryen',
+                houseText: 'Дом Таргариенов',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5mriKZyolKiP4GMz-2cEuTYBE8onH4EppZ5lXoEVQEmVptcr2QlQsiURE&s=10',
+                desc: 'Матерь Драконов, Разрушительница Оков и законная наследница Железного Трона.'
+            },
+            {
+                id: '3',
+                name: 'Тирион Ланнистер',
+                house: 'Lannister',
+                houseText: 'Дом Ланнистеров',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5YvHTLBAwOwet94pV-IQxoCg7LcQTQ_DfPKpdrBLWng&s=10',
+                desc: 'Младший сын Тайвина Ланнистера, обладающий выдающимся умом.'
+            },
+            {
+                id: '4',
+                name: 'Арья Старк',
+                house: 'Stark',
+                houseText: 'Дом Старков',
+                image: 'https://ic.pics.livejournal.com/dubikvit/65747770/8588180/8588180_900.jpg',
+                desc: 'Младшая дочь Неда Старка, ставшая смертоносным Безликим искусным убийцей.'
+            },
+            {
+                id: '5',
+                name: 'Санса Старк',
+                house: 'Stark',
+                houseText: 'Дом Старков',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX-LjLZbv3irFxmNx1eHvFTNgITxV6zOjkrVBnYLOTEUmizhYfJXGqcX0&s=10',
+                desc: 'Старшая дочь Неда Старка, прошедшая путь от наивной девушки до Леди Винтерфелла.'
+            },
+            {
+                id: '6',
+                name: 'Серсея Ланнистер',
+                house: 'Lannister',
+                houseText: 'Дом Ланнистеров',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYECgsvQQd3BbfgIxA2JP1CVVA10yWbZ7zFbM09yt-UitxzbX_8I32wXs&s=10',
+                desc: 'Королева Семьи Королевств, амбициозная и бескомпромиссная правительница.'
+            },
+            {
+                id: '7',
+                name: 'Джейме Ланнистер',
+                house: 'Lannister',
+                houseText: 'Дом Ланнистеров',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLpfp-4uTJllWE3k8pTg8Ga08x4uNEWmQMS2Fy0l3k5brbfeoNmKsgj7w&s=10',
+                desc: 'Рыцарь Королевской гвардии, известный как «Цареубийца».'
+            },
+            {
+                id: '8',
+                name: 'Бран Старк',
+                house: 'Stark',
+                houseText: 'Дом Старков',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5CEA_JL3cZ3uRRE1WUq6KhT0T9paL7mao0Qjc4qAV8g&s=10',
+                desc: 'Младший сын Неда Старка, ставший Трехглазым Вороном.'
+            },
+            // НОВЫЕ 10 ПЕРСОНАЖЕЙ
+            {
+                id: '9',
+                name: 'Теон Грейджой',
+                house: 'Other',
+                houseText: 'Дом Грейджоев',
+                image: 'https://preview.redd.it/is-this-characters-voice-actor-theon-greyjoy-from-game-of-v0-oowsv39ubnd71.png?width=300&format=png&auto=webp&s=e949d5bf729c45f5ed3bfb763f1f6e2ed7f0539d',
+                desc: 'Воспитанник Неда Старка, прошедший через предательство и тяжелые испытания.'
+            },
+            {
+                id: '10',
+                name: 'Бриенна Тарт',
+                house: 'Other',
+                houseText: 'Дом Тартов',
+                image: 'https://icdn.lenta.ru/images/2019/07/18/10/20190718104627699/detail_bd9787fa70b6e9b77dd80b9a6f0b25bf.jpg',
+                desc: 'Бесстрашная и верная воительница, первая женщина-рыцарь Семьи Королевств.'
+            },
+            {
+            id: '20',
+            name: 'Робб Старк',
+            house: 'Stark',
+            houseText: 'Дом Старков',
+            image: 'https://preview.redd.it/in-my-opinion-rob-stark-he-is-one-of-the-best-characters-v0-uoyc6286rnif1.jpeg?width=640&crop=smart&auto=webp&s=8943de5c469c644a9039da25f82d1fe94c9c50cd',
+            desc: 'Старший сын Неда Старка, объявленный Королём Севера после гибели отца.'
+            },
+            {
+                id: '11',
+                name: 'Эддард (Нед) Старк',
+                house: 'Stark',
+                houseText: 'Дом Старков',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWF8f0mm2-oHYVK3RnTlNOgul5athjkr8heWGoZ4Jthw&s=10',
+                desc: 'Лорд Винтерфелла и Хранитель Севера. Десница короля Роберта Баратеона, известный своей честью и благородством.'
+            },
+            {
+                id: '12',
+                name: 'Петир Бейлиш',
+                house: 'Other',
+                houseText: 'Дом Бейлишей',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ_atSW5ukQEKFUXjnBkHMXQsLNvIAvK-NqcED8NbVtlOtDNiI1Q6beJ50&s=10',
+                desc: '«Мизинец» — гениальный мастер интриг, заговоров и манипуляций.'
+            },
+            {
+                id: '13',
+                name: 'Лорд Варис',
+                house: 'Other',
+                houseText: 'Королевский совет',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWhH6KKIhL0qQslMbxfKCKR_1kS3mcLHCudtwD63dgR4Vzh6w6KYWI3HmQ&s=10',
+                desc: '«Паук» — мастер над шептунами, управляющий сетью шпионов по всему миру.'
+            },
+            {
+                id: '14',
+                name: 'Сандор Клиган',
+                house: 'Other',
+                houseText: 'Дом Клиганов',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgmTmZRLC3MA5iR0MvpAvCr7IWiEIIj7Bv8WG1Je609APtI4MMEJ7qTEU1&s=10',
+                desc: '«Пёс» — свирепый и циничный воин с обожженным лицом.'
+            },
+            {
+                id: '15',
+                name: 'Бронн',
+                house: 'Other',
+                houseText: 'Черноводный',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQymClVrvdQi7fY2aiVYZZSbDAEPYkGNuCXmDHY_CqnqlqH-Ce8Uqgf18m8&s=10',
+                desc: 'Хитрый наемник с отличным чувством юмора, ставший лордом.'
+            },
+            {
+                id: '16',
+                name: 'Мелисандра',
+                house: 'Other',
+                houseText: 'Служители Владыки Света',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvwGJTzbLBwLTfL22Ud5iDbNMKcHm_Ll8sAiT-ZHxeqZbmxdh_ir3U7hNa&s=10',
+                desc: '«Красная жрица», обладающая древней магией магии огня и пророчеств.'
+            },
+            {               
+                id: '17', 
+                name: 'Джорах Мормонт', 
+                house: 'Other', 
+                houseText: 'Дом Мормонтов / Таргариены', 
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzPjta8rcaMiCv8D8yazToWWK-NCjiPoHVcdD2-XHw05bmkcciS2J-Bd8&s=10', 
+                desc: 'Изгнанный рыцарь, верный советник и защитник Дейенерис Таргариен.' },
+            {
+                id: '18',
+                name: 'Сэмвелл Тарли',
+                house: 'Other',
+                houseText: 'Дом Тарли / Ночной Дозор',
+                image: 'https://citaty.info/files/portraits/sem_tarli_sezon_8_infoboks.jpg',
+                desc: 'Преданный брат Ночного Дозора, ученый и верный друг Джона Сноу.'
+            },
+            {
+            id: '19',
+            name: 'Тормунд Одичалый',
+            house: 'Other',
+            houseText: 'Вольный народ (Одичалые)',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG4WyVpF1xX4-hUnIeto7TkLlURzWAs7yYYvQl4E63rB_-zizEeOT-GTHd&s=10',
+            desc: 'Известный лидер вольного народа, бесстрашный воин и верный союзник Джона Сноу.'
+            },
+        ];
+
+        const housesData = [
+            { name: 'Stark', motto: 'Зима близко', desc: 'Правители Севера из Винтерфелла.', icon: '🐺' },
+            { name: 'Targaryen', motto: 'Пламя и кровь', desc: 'Древний род повелителей драконов.', icon: '🐉' },
+            { name: 'Lannister', motto: 'Услышь мой рёв!', desc: 'Самый богатый дом Вестероса.', icon: '🦁' },
+            { name: 'Baratheon', motto: 'Наш гнев', desc: 'Правители Штормового Предела.', icon: '🦌' },
+            { name: 'Greyjoy', motto: 'Мы не сеем', desc: 'Владыки Железных Островов.', icon: '🦑' },
+            { name: 'Tyrell', motto: 'Вырастая — крепнем', desc: 'Лорды Простора из Хайгардена.', icon: '🌹' },
+            { name: 'Martell', motto: 'Непреклонные, несгибаемые, несдающиеся', desc: 'Правители жаркого Дорна.', icon: '☀️' }
+        ];
+
+                    const seasonsData = [
+            { num: 1, year: 2011, episodes: 10, desc: 'Лорд Эддард Старк отправляется на юг, чтобы стать Десницей Короля, не подозревая об интригах.', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwZXf6dCDFG-aaI44L66S2g6mOFVJ9WeGzHj7-fdSN8o4kzVO7kFalc4I&s=10' },
+            { num: 2, year: 2012, episodes: 10, desc: 'Война Пяти Королей разгорается по всему Вестеросу после смерти короля Роберта.', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXdzLx5uAWKr0BCsSqiqZrX6tmWwg_cqpLLgX-cPdg70dDZ_auUw-iw3A&s=10' },
+            { num: 3, year: 2013, episodes: 10, desc: 'Дом Старков пытается удержать позиции, что приводит к трагической Красной Свадьбе.', image: 'https://www.studioremarkable.com/wp-content/uploads/2013/06/Game-of-Thrones-Season-3-Poster.jpg' },
+            { num: 4, year: 2014, episodes: 10, desc: 'Контроль Ланнистеров над Железным Троном укрепляется, но угрозы растут со всех сторон.', image: 'https://upload.wikimedia.org/wikipedia/ru/thumb/7/77/Game_of_Thrones_4.jpg/960px-Game_of_Thrones_4.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=thumbnail' },
+            { num: 5, year: 2015, episodes: 10, desc: 'В Королевской Гавани набирает силу религиозный культ Его Воробейшества.', image: 'https://upload.wikimedia.org/wikipedia/ru/2/2a/Game_of_Thrones_5.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=original' },
+            { num: 6, year: 2016, episodes: 10, desc: 'Джон Сноу возвращается к жизни, а Дейенерис готовит флот для отплытия в Вестерос.', image: 'https://i.pinimg.com/736x/3f/e7/a9/3fe7a9f712fd403b9c50a26011dac129.jpg' },
+            { num: 7, year: 2017, episodes: 7,  desc: 'Дейенерис прибывает в Драконий Камень. Великая война против Ночного Короля начинается.', image: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/abbd4756068531.599ed992773da.jpg' },
+            { num: 8, year: 2019, episodes: 6,  desc: 'Финальная битва за живых и за Железный Трон определят судьбу Вестероса навсегда.', image: 'https://i.pinimg.com/564x/db/bc/2b/dbbc2b0334dff63472dc72940a3ec948.jpg' }
+        ];
+
+                const locationsData = [
+            { title: 'Винтерфелл', desc: 'Древний замок Дома Старков на Севере.', img: 'https://cs7.pikabu.ru/post_img/2017/11/15/11/1510769642119891145.jpg' },
+            { title: 'Королевская Гавань', desc: 'Столица Семьи Королевств и место Железного Трона.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzqyKssJB5YMz2oSlG2NiKOZww7t3TWP0U6U0Vn_qFDg&s=10' },
+            { title: 'Стена', desc: 'Исполинское ледяное сооружение, защищающее мир людей.', img: 'https://cs14.pikabu.ru/post_img/big/2022/09/18/10/1663517979285884921.png' },
+            { title: 'Драконий Камень', desc: 'Родовая крепость Таргариенов на изолированном острове.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2qrKLIWqcaJmpLo3XIE0NeekQSf4TkYBI1cuIz2gibaS8l6creNFpKN0l&s=10' },
+            { title: 'Эссос', desc: 'Огромный восточный континент за Узким морем.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwiLChmtMGsijRhBRUSV4zva5OaP8DK2Ws8niWvpK6kPzq2x3minIXAT41&s=10' }
+        ];
+
+        const quotesData = [
+            { text: '«Зима близко.»', author: '— Девиз Дома Старков' },
+            { text: '«Ланнистеры всегда платят свои долги.»', author: '— Поговорка Ланнистеров' },
+            { text: '«Хаос — это не провал. Хаос — это лестница.»', author: '— Петир Бейлиш' },
+            { text: '«Тот, кто выносит приговор, сам должен наносить удар.»', author: '— Эддард Старк' }
+        ];
+
+                 const galleryImages = [
+            'https://api.kinoart.ru/storage/post/596/regular_detail_picture-087bde86b617fe9a87708a87600b3aae.jpg',
+            'https://s15.stc.yc.kpcdn.net/share/i/12/6282048/wr-960.webp',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdcgu34JXIgHiALrmhpLQyeLxwHqySCDO-THMz71HnegVwNj0E75liCgPe&s=10',
+            'https://static1-repo.aif.ru/1/df/1687231/c/66d40bac0a1ca59edd5fc11f922fb117.jpg',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpIYjYyhLHfmNlqADU7B8L-5688zx5ug_LR4v2hh-a93vOyM8KJQ6mrLc6&s=10',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlxenj5ZD1pzcY5cisyWDhaDCmJqxaubBkW--HKzqcbFLRbzRrUo62sB7o&s=10',
+            'https://avatars.mds.yandex.net/get-kinopoisk-image/1600647/c39532fe-6f97-4ca9-bf0c-ef4caffdc053/x195',
+            'https://img.gazeta.ru/files3/255/12358255/upload-igra5-pic4_zoom-1500x1500-8919.jpg'
+        ];
+
+        /* ==========================================
+           DOM RENDER FUNCTIONS
+           ========================================== */
+        function renderCharacters(filter = 'all') {
+            const grid = document.getElementById('characters-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? charactersData 
+                : charactersData.filter(c => c.house === filter);
+
+            filtered.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'character-card reveal active';
+                card.innerHTML = `
+                    <div class="character-img-wrapper">
+                        <img src="${c.image}" alt="${c.name}" class="character-img" loading="lazy">
+                    </div>
+                    <div class="character-info">
+                        <div class="character-house">${c.houseText}</div>
+                        <h3 class="character-name">${c.name}</h3>
+                        <p class="character-desc">${c.desc}</p>
+                        <button class="btn btn-outline modal-btn" data-id="${c.id}">Подробнее</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.querySelectorAll('.modal-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    const char = charactersData.find(item => item.id === id);
+                    if (char) openModal(char);
+                });
+            });
+        }
+
+        function renderHouses() {
+            const grid = document.getElementById('houses-grid');
+            grid.innerHTML = housesData.map(h => `
+                <div class="house-card reveal">
+                    <div class="house-header">
+                        <div class="house-icon">${h.icon}</div>
+                        <h3 class="house-title">Дом ${h.name}</h3>
+                    </div>
+                    <span class="house-motto">«${h.motto}»</span>
+                    <p class="house-desc">${h.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderSeasons() {
+            const tabsContainer = document.getElementById('seasons-tabs');
+            tabsContainer.innerHTML = seasonsData.map((s, index) => `
+                <button class="season-tab ${index === 0 ? 'active' : ''}" data-num="${s.num}">
+                    Сезон ${s.num}
+                </button>
+            `).join('');
+
+            showSeason(1);
+
+            tabsContainer.addEventListener('click', (e) => {
+                if(e.target.classList.contains('season-tab')) {
+                    document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    showSeason(parseInt(e.target.dataset.num));
+                }
+            });
+        }
+
+        function showSeason(num) {
+            const display = document.getElementById('season-display');
+            const season = seasonsData.find(s => s.num === num);
+            if (!season) return;
+
+            display.innerHTML = `
+                <div class="season-poster">
+                    <img src="${season.image}" alt="Сезон ${season.num}">
+                </div>
+                <div class="season-info">
+                    <h3>Сезон ${season.num}</h3>
+                    <div class="season-meta">
+                        <span>Год: ${season.year}</span>
+                        <span>Эпизодов: ${season.episodes}</span>
+                    </div>
+                    <p class="season-desc">${season.desc}</p>
+                    <a href="#trailer" class="btn btn-primary">Смотреть Трейлер</a>
+                </div>
+            `;
+        }
+
+        function renderWorld() {
+            const grid = document.getElementById('locations-grid');
+            grid.innerHTML = locationsData.map(l => `
+                <div class="location-card reveal">
+                    <img src="${l.img}" alt="${l.title}" class="location-img" loading="lazy">
+                    <div class="location-overlay">
+                        <h3 class="location-title">${l.title}</h3>
+                        <p class="location-desc">${l.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = galleryImages.map(img => `
+                <div class="gallery-item reveal">
+                    <img src="${img}" alt="Кадр из сериала" loading="lazy">
+                </div>
+            `).join('');
+
+            grid.addEventListener('click', (e) => {
+                if (e.target.tagName === 'IMG') {
+                    const lightbox = document.getElementById('lightbox');
+                    const lightboxImg = document.getElementById('lightbox-img');
+                    lightboxImg.src = e.target.src;
+                    lightbox.classList.add('active');
+                }
+            });
+        }
+
+        /* ==========================================
+           INTERACTIVES & EVENT LISTENERS
+           ========================================== */
+        const bgMusic = document.getElementById('bg-music');
+        const soundToggle = document.getElementById('sound-toggle');
+        let isMusicPlaying = false;
+
+        function startAudio() {
+            if (!isMusicPlaying) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    soundToggle.innerText = '🔊';
+                    soundToggle.classList.remove('muted');
+                }).catch(err => {
+                    console.log('Автовоспроизведение заблокировано браузером:', err);
+                });
+            }
+        }
+
+        document.addEventListener('click', startAudio, { once: true });
+        document.addEventListener('keydown', startAudio, { once: true });
+
+        soundToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (bgMusic.paused) {
+                bgMusic.play();
+                isMusicPlaying = true;
+                soundToggle.innerText = '🔊';
+                soundToggle.classList.remove('muted');
+            } else {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                soundToggle.innerText = '🔇';
+                soundToggle.classList.add('muted');
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('back-to-top');
+
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                renderCharacters(e.target.dataset.filter);
+            });
+        });
+
+        const modal = document.getElementById('char-modal');
+        function openModal(char) {
+            document.getElementById('modal-img').src = char.image;
+            document.getElementById('modal-title').innerText = char.name;
+            document.getElementById('modal-house').innerText = char.houseText;
+            document.getElementById('modal-desc').innerText = `${char.desc} Выдающаяся личность, оказавшая ключевое влияние на события Великих войн Семьи Королевств.`;
+            modal.classList.add('active');
+        }
+
+        document.getElementById('modal-close').addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) modal.classList.remove('active');
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        const searchOpen = document.getElementById('search-open');
+        const searchClose = document.getElementById('search-close');
+        const searchOverlay = document.getElementById('search-overlay');
+        const searchInput = document.getElementById('search-input');
+
+        searchOpen.addEventListener('click', () => {
+            searchOverlay.classList.add('active');
+            searchInput.focus();
+        });
+
+        searchClose.addEventListener('click', () => {
+            searchOverlay.classList.remove('active');
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = charactersData.filter(c => c.name.toLowerCase().includes(query));
+            
+            if(query.length > 0) {
+                const grid = document.getElementById('characters-grid');
+                grid.innerHTML = '';
+                filtered.forEach(c => {
+                    const card = document.createElement('div');
+                    card.className = 'character-card reveal active';
+                    card.innerHTML = `
+                        <div class="character-img-wrapper">
+                            <img src="${c.image}" alt="${c.name}" class="character-img">
+                        </div>
+                        <div class="character-info">
+                            <div class="character-house">${c.houseText}</div>
+                            <h3 class="character-name">${c.name}</h3>
+                            <p class="character-desc">${c.desc}</p>
+                            <button class="btn btn-outline modal-btn" data-id="${c.id}">Подробнее</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } else {
+                renderCharacters('all');
+            }
+        });
+
+        let quoteIndex = 0;
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotesData.length;
+            const quoteText = document.getElementById('quote-text');
+            const quoteAuthor = document.getElementById('quote-author');
+            
+            quoteText.style.opacity = '0';
+            quoteAuthor.style.opacity = '0';
+
+            setTimeout(() => {
+                quoteText.innerText = quotesData[quoteIndex].text;
+                quoteAuthor.innerText = quotesData[quoteIndex].author;
+                quoteText.style.opacity = '1';
+                quoteAuthor.style.opacity = '1';
+            }, 300);
+        }, 5000);
+
+        function initReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        document.getElementById('play-trailer').addEventListener('click', () => {
+            const box = document.getElementById('trailer-box');
+            box.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/KPLWWIOCOOQ?autoplay=1" title="Game of Thrones Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        });
+
+        /* ==========================================
+           INITIALIZATION
+           ========================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCharacters();
+            renderHouses();
+            renderSeasons();
+            renderWorld();
+            renderGallery();
+            initReveal();
+        });
+    </script>
+</body>
+</html>
